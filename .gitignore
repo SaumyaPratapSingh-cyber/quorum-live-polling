@@ -19,3 +19,6 @@ backend/server.exe
 Thumbs.db
 .vscode/
 .idea/
+
+# Assignment documents
+*.pdf
