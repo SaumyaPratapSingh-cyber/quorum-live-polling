@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+frontend/dist/
+
+# Environment variables
+.env
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Binaries & build artifacts
+backend/bin/
+backend/server.exe
+*.exe
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

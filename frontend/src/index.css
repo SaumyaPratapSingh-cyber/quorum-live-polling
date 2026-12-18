@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF8F4;
+    color: #141619;
+  }
+}
+
+/* Subtle editorial paper grid for studio pages */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 22, 25, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 22, 25, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Smooth spring-like bar fill animation */
+.poll-bar-fill {
+  transition: width 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tabular numbers so live counters never jitter horizontally */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.live-dot {
+  animation: softPulse 1.8s ease-in-out infinite;
+}
