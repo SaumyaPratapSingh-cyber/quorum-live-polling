@@ -71,6 +71,7 @@ local payload = cjson.encode({
 	isLocked = (meta["locked"] == "1"),
 	isBlind = (meta["blind"] == "1"),
 	resultsRevealed = (meta["revealed"] == "1"),
+	resultsHidden = (meta["blind"] == "1" and meta["revealed"] ~= "1"),
 	optionCounts = countsMap,
 	timestamp = tonumber(ARGV[5])
 })

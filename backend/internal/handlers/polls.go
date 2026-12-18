@@ -205,6 +205,7 @@ func (h *PollHandler) UpdateControls(c *gin.Context) {
 		IsLocked:        snap.IsLocked,
 		IsBlind:         snap.IsBlind,
 		ResultsRevealed: snap.ResultsRevealed,
+		ResultsHidden:   snap.IsBlind && !snap.ResultsRevealed,
 		OptionCounts:    snap.Counts,
 		Timestamp:       time.Now().UTC().UnixMilli(),
 	}

@@ -187,7 +187,7 @@ func (h *VotingHandler) StreamEvents(c *gin.Context) {
 		IsLocked:        snap.IsLocked,
 		IsBlind:         snap.IsBlind,
 		ResultsRevealed: snap.ResultsRevealed,
-		ResultsHidden:   resultsHidden && !isOwner,
+		ResultsHidden:   resultsHidden,
 		Timestamp:       time.Now().UTC().UnixMilli(),
 	}
 	if !resultsHidden || isOwner {

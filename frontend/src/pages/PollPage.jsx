@@ -93,17 +93,19 @@ export default function PollPage() {
         setPoll((prev) => {
           if (!prev) return prev;
           const nextCounts = data.optionCounts || null;
-          const nextHidden = Boolean(data.resultsHidden);
+          const nextBlind = typeof data.isBlind === 'boolean' ? data.isBlind : prev.isBlind;
+          const nextRevealed =
+            typeof data.resultsRevealed === 'boolean'
+              ? data.resultsRevealed
+              : prev.resultsRevealed;
+          const nextHidden = Boolean(data.resultsHidden) || (nextBlind && !nextRevealed);
           return {
             ...prev,
             totalVotes: typeof data.totalVotes === 'number' ? data.totalVotes : prev.totalVotes,
             viewerCount: typeof data.viewerCount === 'number' ? data.viewerCount : prev.viewerCount,
             isLocked: typeof data.isLocked === 'boolean' ? data.isLocked : prev.isLocked,
-            isBlind: typeof data.isBlind === 'boolean' ? data.isBlind : prev.isBlind,
-            resultsRevealed:
-              typeof data.resultsRevealed === 'boolean'
-                ? data.resultsRevealed
-                : prev.resultsRevealed,
+            isBlind: nextBlind,
+            resultsRevealed: nextRevealed,
             resultsHidden: nextHidden,
             options: prev.options.map((opt) => ({
               ...opt,
